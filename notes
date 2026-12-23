@@ -1,0 +1,54 @@
+  DAtabase MYSQL
+1. User registration
+
+POST
+ http://localhost:5000/api/auth/register
+
+ {
+    "name": "Nivas",
+    "email": "nivas@gmail.com",
+    "password": "Nivas@12345"
+}
+
+2. User login
+
+POST
+ http://localhost:5000/api/auth/login
+
+ {
+    "email": "nivas@gmail.com",
+    "password": "Nivas@12345"
+}
+
+3. Get all users
+
+GET
+ http://localhost:5000/api/users
+
+ 4. Get user by ID
+ GET
+ http://localhost:5000/api/users/1
+
+ 5. Create user
+ POST
+ http://localhost:5000/api/users
+
+ {
+    "name": "Arun",
+    "email": "arun@gmail.com",
+    "password": "Arun@12345"
+}
+
+6. Update user
+PUT
+ http://localhost:5000/api/users/1
+
+ {
+    "name": "Nivas Updated",
+    "email": "nivasupdated@gmail.com"
+}
+
+7. Delete user
+
+DELETE
+ http://localhost:5000/api/users/1
