@@ -1,20 +1,19 @@
-
 const express = require("express");
 const router = express.Router();
 
 const userController = require("../controllers/userController");
 const authMiddleware = require("../middleware/authMiddleware");
 
-// Get all users
-router.get("/", authMiddleware, userController.getUsers);
+const { loadActor, requireAdmin, checkId } = userController;
 
-// Get user by ID
-router.get("/:id", authMiddleware, userController.getUserById);
+// every route needs a signed-in, active admin
+router.use(authMiddleware, loadActor, requireAdmin);
+router.param("id", checkId);
 
-// Update user
-router.put("/:id", authMiddleware, userController.updateUser);
-
-// Delete user
-router.delete("/:id", authMiddleware, userController.deleteUser);
+router.get("/", userController.getUsers);
+router.post("/", userController.createUser);
+router.get("/:id", userController.getUserById);
+router.put("/:id", userController.updateUser);
+router.delete("/:id", userController.deleteUser);
 
 module.exports = router;
