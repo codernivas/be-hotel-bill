@@ -52,7 +52,7 @@ exports.login = async (req, res) => {
         }
 
         const [users] = await db.execute(
-            `SELECT user_id, user_name, user_email, user_mobile_no, user_password, admin, status
+            `SELECT user_id, user_name, user_email, user_mobile_no, user_password, admin, status, photo
              FROM users WHERE user_email = ?`,
             [user_email]
         );
@@ -79,7 +79,8 @@ exports.login = async (req, res) => {
                 user_name: user.user_name,
                 user_mobile_no: user.user_mobile_no,
                 user_email: user.user_email,
-                admin: Boolean(user.admin)
+                user_img: user.photo || null,
+                admin: Boolean(user.admin),
             }
         });
     } catch (error) {
